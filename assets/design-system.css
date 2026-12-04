@@ -1,0 +1,119 @@
+/* Design System v1.1 — Isolated overrides & tokens (do not modify index-BOrnga2C.css) */
+
+/* 2.1: 8pt spacing scale */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+}
+
+/* 2.2: Header polish */
+:root {
+  --h-bar: 3.5rem;
+}
+@media (min-width: 768px) {
+  :root {
+    --h-bar: 4rem;
+  }
+}
+.h-bar {
+  height: var(--h-bar);
+}
+@media (min-width: 768px) {
+  .md\:h-bar-lg {
+    height: var(--h-bar);
+  }
+}
+header.sticky.top-0 {
+  border-bottom: 1px solid hsl(var(--border));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: hsl(var(--background) / 0.85);
+}
+
+/* 2.3: Typography refinement */
+h1, h2 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* 2.4: Answer-option states (K1) */
+ul.mt-4.grid.gap-2 > li > button[type="button"] {
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+ul.mt-4.grid.gap-2 > li > button[type="button"]:not(:disabled):not(.bg-brand-deep\/5):not(.bg-destructive\/5):hover {
+  background-color: hsl(var(--surface));
+}
+ul.mt-4.grid.gap-2 > li > button[type="button"]:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  ul.mt-4.grid.gap-2 > li > button[type="button"] {
+    transition: none;
+  }
+}
+
+/* 2.5: Per-topic accent hues (tokens & data-topic mapping; component wiring deferred) */
+:root {
+  --topic-1: 22 90% 52%;   /* amber  — assisting & safety */
+  --topic-2: 174 62% 42%;  /* teal   — special needs */
+  --topic-3: 204 68% 55%;  /* brand  — customer service */
+  --topic-4: 262 60% 58%;  /* violet — rights & duties */
+  --topic-5: 0 72% 45%;    /* red    — traffic safety */
+}
+[data-topic="1"] { --accent-topic: hsl(var(--topic-1)); }
+[data-topic="2"] { --accent-topic: hsl(var(--topic-2)); }
+[data-topic="3"] { --accent-topic: hsl(var(--topic-3)); }
+[data-topic="4"] { --accent-topic: hsl(var(--topic-4)); }
+[data-topic="5"] { --accent-topic: hsl(var(--topic-5)); }
+
+/* 3.1: Exam timer pill */
+[data-timer-pill] {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: hsl(var(--accent));
+  color: white;
+  font-weight: 600;
+}
+[data-timer-pill].warn {
+  background: hsl(var(--accent));
+  animation: pulse 2s infinite;
+}
+[data-timer-pill].danger {
+  background: hsl(var(--destructive));
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  50% { opacity: 0.75; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-timer-pill] { animation: none !important; }
+}
+
+/* 3.3: Skeleton loaders */
+.skeleton {
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--border)) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s infinite linear;
+}
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}

@@ -1,0 +1,658 @@
+/* ==========================================================================
+   Sentinel Nexus Cyber/Intelligence Dark Theme — Isolated Final Override
+   Zero external URLs / 100% offline. Target DOM via structural & attr rules.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. COLOR PALETTE & GLOBAL RESET
+   -------------------------------------------------------------------------- */
+:root {
+  --cyber-bg: #051412;
+  --cyber-card: #0a1f1c;
+  --cyber-fg: #e0f2f1;
+  --cyber-teal: #14b8a6;
+  --cyber-neon: #00e5ff;
+  --cyber-border: rgba(20, 184, 166, 0.2);
+
+  /* Override Tailwind / design-system HSL variables */
+  --background: 171 58% 5%;
+  --foreground: 175 43% 91%;
+  --card: 171 51% 8%;
+  --card-foreground: 175 43% 91%;
+  --popover: 171 51% 8%;
+  --popover-foreground: 175 43% 91%;
+  --primary: 173 80% 40%;
+  --primary-foreground: 171 58% 5%;
+  --secondary: 171 42% 11%;
+  --secondary-foreground: 175 43% 91%;
+  --muted: 171 42% 11%;
+  --muted-foreground: 174 28% 66%;
+  --accent: 173 80% 40%;
+  --accent-foreground: 175 43% 91%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 173 80% 40% / 0.2;
+  --input: 173 80% 40% / 0.35;
+  --ring: 187 100% 50%;
+  --focus: 187 100% 50%;
+  --brand: 173 80% 40%;
+  --brand-foreground: 171 58% 5%;
+  --brand-deep: 186 95% 48%;
+  --surface: 171 48% 10%;
+  --rule: 173 80% 40% / 0.2;
+  --rule-strong: 173 80% 40% / 0.55;
+  --banner: 171 55% 6%;
+}
+
+html,
+body {
+  background-color: var(--cyber-bg);
+  color: var(--cyber-fg);
+  font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Corner radial mesh glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(20, 184, 166, 0.12) 0%, transparent 46%),
+    radial-gradient(circle at 50% 0%, rgba(20, 184, 166, 0.06) 0%, transparent 55%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Archivo", "Schibsted Grotesk", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  color: var(--cyber-fg);
+  text-shadow: 0 2px 14px rgba(0, 229, 255, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   2. HEADER -> LEFT SIDEBAR TRANSFORMATION
+   -------------------------------------------------------------------------- */
+#root > div.flex.min-h-dvh {
+  background: transparent;
+}
+
+#root > div > header {
+  border-bottom: 1px solid var(--cyber-border);
+  background: linear-gradient(180deg, rgba(8, 28, 25, 0.94) 0%, rgba(5, 20, 18, 0.97) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+#root > div > header a[href="#/"] h2 {
+  color: var(--cyber-neon);
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+}
+
+/* Language switcher pills */
+header [role="group"][aria-label] {
+  gap: 0.45rem;
+}
+
+header [role="group"] button {
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(20, 184, 166, 0.18);
+  background: rgba(10, 31, 28, 0.55);
+  color: rgba(224, 242, 241, 0.72);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+header [role="group"] button:hover {
+  border-color: rgba(0, 229, 255, 0.45);
+  color: var(--cyber-fg);
+  background: rgba(20, 184, 166, 0.15);
+}
+
+header [role="group"] button[aria-pressed="true"] {
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.28), rgba(0, 229, 255, 0.12));
+  border-color: rgba(0, 229, 255, 0.6);
+  color: var(--cyber-neon);
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(20, 184, 166, 0.28);
+}
+
+@media (min-width: 768px) {
+  #root > div.flex.min-h-dvh {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+  }
+
+  #root > div > header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-bottom: none;
+    border-right: 1px solid var(--cyber-border);
+    box-shadow: 4px 0 28px rgba(0, 0, 0, 0.45);
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  #root > div > header > div.container {
+    width: 100%;
+    max-width: none;
+    height: auto !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 1.75rem 1.25rem;
+    gap: 1.75rem;
+  }
+
+  #root > div > header a[href="#/"] {
+    display: block;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--cyber-border);
+  }
+
+  #root > div > header a[href="#/"] h2 {
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+
+  #root > div > header > div.container > div:last-child {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  header [role="group"][aria-label] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  header [role="group"] span[aria-hidden="true"] {
+    display: none;
+  }
+
+  header [role="group"] button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    text-align: left;
+  }
+
+  header [role="group"] button::after {
+    content: attr(title);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    opacity: 0.72;
+  }
+
+  #root > div > main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  #root > div > footer {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. BANNER & TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+main > div.relative.overflow-hidden.bg-banner {
+  background: linear-gradient(135deg, rgba(6, 30, 27, 0.96) 0%, rgba(10, 42, 38, 0.88) 55%, rgba(5, 20, 18, 0.98) 100%);
+  border-bottom: 1px solid rgba(20, 184, 166, 0.35);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+main > div.relative.overflow-hidden.bg-banner img[src*="threads.jpg"] {
+  opacity: 0.1;
+  filter: blur(10px) saturate(1.4);
+}
+
+main > div.relative.overflow-hidden.bg-banner h1 {
+  color: var(--cyber-neon);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 22px rgba(0, 229, 255, 0.28);
+}
+
+main > div.relative.overflow-hidden.bg-banner p {
+  color: rgba(224, 242, 241, 0.8);
+}
+
+main section > h2.text-step {
+  color: var(--cyber-neon);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  border-left: 4px solid var(--cyber-teal);
+  padding-left: 12px;
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   4. CARDS & CONTAINERS (Glassmorphism)
+   -------------------------------------------------------------------------- */
+main ul.grid.gap-3 > li,
+main ul.mt-4.grid > li.rounded-lg,
+main ol.mt-6.grid > li.rounded-lg,
+main div[role="status"].rounded-lg.border,
+[role="alertdialog"],
+[role="dialog"] {
+  background: linear-gradient(145deg, rgba(10, 31, 28, 0.8), rgba(5, 20, 18, 0.9));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(20, 184, 166, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+main ul.grid.gap-3 > li:hover,
+main ul.mt-4.grid > li.rounded-lg:hover {
+  border-color: rgba(20, 184, 166, 0.5);
+  box-shadow: 0 0 15px rgba(20, 184, 166, 0.2);
+}
+
+/* Keep wrong/correct review states distinct on dark glass */
+main ol.mt-6.grid > li.border-destructive,
+main div[role="status"].border-destructive {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: linear-gradient(145deg, rgba(45, 12, 16, 0.82), rgba(20, 8, 10, 0.92));
+}
+
+main div[role="status"].border-brand-deep {
+  border-color: rgba(0, 229, 255, 0.5);
+  background: linear-gradient(145deg, rgba(8, 36, 33, 0.88), rgba(5, 22, 20, 0.94));
+}
+
+/* Answer option buttons (K1) */
+main ul.mt-4.grid.gap-2 > li > button[type="button"] {
+  background: linear-gradient(145deg, rgba(10, 31, 28, 0.78), rgba(5, 20, 18, 0.9));
+  border: 1px solid rgba(20, 184, 166, 0.2);
+  border-radius: 12px;
+  color: var(--cyber-fg);
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+main ul.mt-4.grid.gap-2 > li > button[type="button"]:not(:disabled):not(.bg-brand-deep\/5):not(.bg-destructive\/5):hover {
+  background: rgba(20, 184, 166, 0.14);
+  border-color: rgba(0, 229, 255, 0.5);
+  box-shadow: 0 0 12px rgba(20, 184, 166, 0.2);
+}
+
+main ul.mt-4.grid.gap-2 > li > button[type="button"].border-rule-strong {
+  border-color: var(--cyber-neon);
+  background: rgba(0, 229, 255, 0.14);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.22);
+}
+
+main ul.mt-4.grid.gap-2 > li > button[type="button"].border-brand-deep {
+  border-color: var(--cyber-teal);
+  background: rgba(20, 184, 166, 0.2);
+  box-shadow: 0 0 14px rgba(20, 184, 166, 0.25);
+}
+
+main ul.mt-4.grid.gap-2 > li > button[type="button"].border-destructive {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.16);
+}
+
+/* Question SVG diagrams: preserve high-contrast readability on dark canvas */
+main img[src*="course-assets"] {
+  background: rgba(240, 249, 248, 0.94);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(20, 184, 166, 0.4);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Study material sidebar, prose tables & blockquotes */
+main nav[aria-label="Contents"],
+main nav[aria-label] ol.mt-3 {
+  border-color: var(--cyber-border);
+}
+
+main nav a[aria-current="page"] {
+  color: var(--cyber-neon);
+  border-left: 2px solid var(--cyber-neon);
+  padding-left: 0.65rem;
+}
+
+main article blockquote {
+  background: rgba(10, 31, 28, 0.85);
+  border-left-color: var(--cyber-teal);
+  border-radius: 0 12px 12px 0;
+}
+
+main table th {
+  border-bottom-color: rgba(20, 184, 166, 0.45);
+  color: var(--cyber-neon);
+}
+
+main table td {
+  border-bottom-color: rgba(20, 184, 166, 0.18);
+}
+
+/* Sticky exam bottom action bar */
+main div.sticky.bottom-0.bg-background {
+  background: rgba(5, 20, 18, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--cyber-border);
+}
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS & INTERACTIVE ELEMENTS
+   -------------------------------------------------------------------------- */
+main a.bg-primary,
+main button.bg-primary {
+  background: linear-gradient(135deg, #14b8a6, #00e5ff);
+  color: #041210;
+  font-weight: 700;
+  border: 1px solid rgba(0, 229, 255, 0.85);
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(20, 184, 166, 0.35);
+  transition: all 0.25s ease;
+}
+
+main a.bg-primary:hover,
+main button.bg-primary:hover {
+  background: linear-gradient(135deg, #2dd4bf, #38f0ff);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+main a.border-input,
+main button.border-input {
+  background: rgba(20, 184, 166, 0.1);
+  border: 1px solid var(--cyber-teal);
+  color: #2dd4bf;
+  border-radius: 8px;
+  padding: 8px 16px;
+  box-shadow: 0 0 10px rgba(20, 184, 166, 0.18);
+  transition: all 0.25s ease;
+}
+
+main a.border-input:hover,
+main button.border-input:hover {
+  background: rgba(20, 184, 166, 0.22);
+  border-color: var(--cyber-neon);
+  color: var(--cyber-neon);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+}
+
+/* Exam question map & summary filter pills */
+main nav ol li button {
+  background: rgba(10, 31, 28, 0.8);
+  border-color: rgba(20, 184, 166, 0.25);
+  color: rgba(224, 242, 241, 0.78);
+}
+
+main nav ol li button.border-rule-strong {
+  background: rgba(20, 184, 166, 0.2);
+  border-color: var(--cyber-teal);
+  color: var(--cyber-neon);
+}
+
+main div[role="group"] > button[aria-pressed="true"] {
+  background: rgba(20, 184, 166, 0.2);
+  border-color: var(--cyber-neon);
+  color: var(--cyber-neon);
+}
+
+/* --------------------------------------------------------------------------
+   6. VISUAL DATA FRAMING, DOT-MATRIX CANVAS & SECTION DIVIDERS
+   -------------------------------------------------------------------------- */
+main {
+  position: relative;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(20, 184, 166, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+main > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section dividers */
+main section + section {
+  border-top: 1px solid var(--cyber-border);
+  padding-top: 2.5rem;
+}
+
+/* Frame numeric progress counters & topic progress bars */
+main ul.grid.gap-3 > li a[href*="/practice/"] > span:first-child,
+main div.mb-5.lg\:hidden > p.font-semibold,
+main section > p.mt-4.text-copy.text-muted-foreground {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(5, 20, 18, 0.85);
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  color: var(--cyber-neon);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+main ul.grid.gap-3 > li a[href*="/practice/"] > span:first-child {
+  padding: 0.1rem 0.45rem;
+  background: rgba(5, 20, 18, 0.75);
+}
+
+main ul.grid.gap-3 > li span.h-1.bg-rule,
+main div.h-0\.5.bg-rule {
+  background: rgba(20, 184, 166, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+main ul.grid.gap-3 > li span.bg-rule-strong,
+main div.h-0\.5.bg-rule > div.bg-rule-strong {
+  background: linear-gradient(90deg, #14b8a6, #00e5ff);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   7. FOOTER & DARK SCROLLBARS
+   -------------------------------------------------------------------------- */
+#root > div > footer {
+  border-top: 1px solid rgba(20, 184, 166, 0.2);
+  background: rgba(5, 20, 18, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+#root > div > footer,
+#root > div > footer div,
+#root > div > footer a {
+  font-size: 0.75rem;
+  color: rgba(224, 242, 241, 0.4);
+}
+
+#root > div > footer a:hover {
+  color: var(--cyber-neon);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 184, 166, 0.4) #051412;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #051412;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 184, 166, 0.35);
+  border-radius: 999px;
+  border: 2px solid #051412;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main ul.grid.gap-3 > li,
+  main a.bg-primary,
+  main button.bg-primary,
+  main a.border-input,
+  main button.border-input,
+  header [role="group"] button {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. HORIZONTAL DASHBOARD CARDS (Self-Study Material & Dictionary)
+   -------------------------------------------------------------------------- */
+/* Expand home dashboard wrapper while keeping article reading views at 68ch */
+main > div.container > div.max-w-measure:has(> section > ul.mt-4.grid.gap-3) {
+  max-width: 100%;
+}
+
+/* 5 Self-study material cards: horizontal grid */
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (min-width: 1280px) {
+  main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* True card anatomy for each Self-study topic card */
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  min-height: 215px;
+  border-top: 3px solid var(--cyber-teal);
+}
+
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li:nth-child(1) {
+  border-top-color: hsl(var(--topic-1, 22 90% 52%));
+}
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li:nth-child(2) {
+  border-top-color: hsl(var(--topic-2, 174 62% 42%));
+}
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li:nth-child(3) {
+  border-top-color: hsl(var(--topic-3, 204 68% 55%));
+}
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li:nth-child(4) {
+  border-top-color: hsl(var(--topic-4, 262 60% 58%));
+}
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li:nth-child(5) {
+  border-top-color: hsl(var(--topic-5, 0 72% 45%));
+}
+
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(20, 184, 166, 0.28);
+}
+
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li > a.block {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li > a.block > span:first-child {
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--cyber-fg);
+}
+
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li:hover > a.block > span:first-child {
+  color: var(--cyber-neon);
+}
+
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li > a.block > span:nth-child(2) {
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li > span.h-1.bg-rule {
+  margin-top: 1.15rem;
+  height: 6px;
+}
+
+main section > ul.mt-4.grid.gap-3:not(.sm\:grid-cols-2) > li > a.border-input {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 0.85rem;
+  padding: 0.55rem 0.75rem;
+}
+
+/* Balanced 3-column horizontal grid for Dictionary cards on desktop */
+@media (min-width: 1024px) {
+  main section > ul.mt-4.grid.gap-3.sm\:grid-cols-2 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+main section > ul.mt-4.grid.gap-3.sm\:grid-cols-2 > li {
+  display: flex;
+  align-items: center;
+  min-height: 92px;
+  padding: 1.15rem 1.25rem;
+}
+
+main section > ul.mt-4.grid.gap-3.sm\:grid-cols-2 > li:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main section > ul.mt-4.grid.gap-3 > li:hover {
+    transform: none;
+  }
+}
